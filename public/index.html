@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kawit Delivery Form</title>
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#14213d;--mute:#5d6b82;--line:#d9dfe8;--acc:#1f5eff;--acc-ink:#fff;--ok:#0f8a5f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151f;--card:#1a2230;--ink:#eef2f9;--mute:#9aa7bd;--line:#2c374a;--acc:#6c93ff;--acc-ink:#0b1020;--ok:#3ccf97;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10151f;--card:#1a2230;--ink:#eef2f9;--mute:#9aa7bd;--line:#2c374a;--acc:#6c93ff;--acc-ink:#0b1020;--ok:#3ccf97;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:16px 16px 120px}
+h1{font-size:1.4rem;margin:8px 0 16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+h2{font-size:1rem;margin:0 0 10px}
+label{display:block;font-size:.85rem;color:var(--mute);margin:10px 0 4px}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.hint{color:var(--mute);font-size:.85rem}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.head h2{margin:0}
+.link{border:0;background:none;color:var(--acc);font:inherit;font-weight:600;cursor:pointer;padding:6px}
+.pbox{position:relative}
+.sug{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;max-height:250px;overflow-y:auto;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.sug button{display:flex;justify-content:space-between;gap:10px;width:100%;padding:13px 12px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.sug button:first-child{border-top:0}
+.sug button:hover,.sug button:focus-visible{background:var(--bg)}
+.sug .p{color:var(--acc);font-weight:600}
+.picked{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg);display:flex;justify-content:space-between;font-weight:600}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.ih{display:flex;justify-content:space-between;align-items:center}
+.ih b{font-size:.95rem}
+.add{width:100%;padding:12px;border:1px dashed var(--acc);border-radius:12px;background:none;color:var(--acc);font:inherit;font-weight:600;cursor:pointer}
+.sum div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.sum .t{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-weight:700;font-size:1.15rem}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+.bar>div{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bar strong{font-size:1.2rem;white-space:nowrap}
+.go{flex:1;padding:14px;border:0;border-radius:12px;background:var(--acc);color:var(--acc-ink);font:inherit;font-weight:700;cursor:pointer}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);width:min(92vw,480px);padding:16px}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:.9rem/1.5 ui-monospace,Menlo,monospace;max-height:42vh;overflow:auto}
+dialog textarea{font:.9rem/1.5 ui-monospace,Menlo,monospace}
+.btns{display:grid;gap:8px;margin-top:10px}
+.btns button{padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.btns .p{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;color:var(--ink);font-size:.95rem}
+.chk input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--acc)}
+.note{color:var(--ok);font-size:.9rem;min-height:1.3em;margin:8px 0 0}
+.note.err{color:#d93a3a}
+</style>
+</head>
+<body>
+<main>
+<input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<h1>KAWIT DELIVERY FORM</h1>
+
+<section>
+<h2>Customer</h2>
+<label for="name">Customer name</label><input id="name" autocomplete="off">
+<label for="phone">Contact number</label><input id="phone" type="tel" inputmode="tel">
+<label for="addr">Address / landmark</label><textarea id="addr" rows="2"></textarea>
+<label for="date">Delivery date</label><input id="date" type="date">
+</section>
+
+<section>
+<div class="head"><h2>Place</h2><button type="button" class="link" id="edopen">Edit price list</button></div>
+<div class="pbox" id="pbox">
+<input id="q" type="search" role="combobox" aria-expanded="false" aria-controls="sug" placeholder="Search place or subdivision, e.g. Anabu" autocomplete="off" aria-label="Search place">
+<div class="sug" id="sug" role="listbox" hidden></div>
+</div>
+<div class="picked" id="picked" hidden></div>
+</section>
+
+<section>
+<h2>Items</h2>
+<div id="items"></div>
+<button type="button" class="add" id="addItem">+ Add another item</button>
+</section>
+
+<section>
+<h2>Notes</h2>
+<textarea id="notes" rows="2" aria-label="Notes"></textarea>
+</section>
+
+<section>
+<h2>WAIVER - FOR CUSTOMER TO FILL ONLY</h2>
+<label class="chk"><input type="checkbox" id="t1"><span>I understand that this delivery has no time commitment.</span></label>
+<label class="chk" style="margin-bottom:0"><input type="checkbox" id="t2"><span>I understand that items will not be carried up to the 2nd floor (ground floor delivery only).</span></label>
+</section>
+
+<section class="sum" id="sum"></section>
+</main>
+
+<div class="bar"><div><strong id="barTotal">₱0</strong><button class="go" id="submit">Submit</button></div></div>
+
+<dialog id="dlg">
+<h2>Review your order</h2>
+<pre id="preview"></pre>
+<div class="btns" id="dbtns">
+<button class="p" id="send">Send order</button>
+<button id="copy">Copy details</button>
+<button id="close">Close</button>
+</div>
+<p class="note" id="note" role="status"></p>
+</dialog>
+
+<dialog id="ed">
+<h2>Price list</h2>
+<p class="hint">Start each city with “# City”, then one place per line like “ANABU 1-A, 1150”. To add a single place anywhere: “Place, City, price”.</p>
+<textarea id="edtxt" rows="12" aria-label="Price list"></textarea>
+<div class="btns"><button class="p" id="edsave">Save list</button><button id="edreset">Reset to Kawit tariff</button><button id="edclose">Cancel</button></div>
+</dialog>
+
+<script>
+// ===== EDIT THESE =====
+const EXTRAS = [                           // extra charge per item
+  {id:"other",name:"Other appliance",price:100},
+  {id:"front",name:"Front load washing machine",price:200}
+];
+// Kawit tariff (edit with the PIN-locked "Edit price list"). "# City" starts a section, then "Place, price" per line.
+const SAMPLE_PLACES = `# General Trias
+96TH, 500
+ACM HOMES NAVARRO, 600
+ALINGARO, 1600
+AMAIA SCAPES SANTIAGO, 650
+ANTEL GRAND, 500
+ARNALDO, 650
+BACAO 1,2, 500
+BAGUMBAYAN, 500
+BAMBOO HEIGHTS, 750
+BELALDEA, 950
+BELMONT HEIGHTS, 750
+BELVEDERE, 1000
+BICLATAN, 1050
+BUENAVISTA, 850
+CARAPIOHAN, 750
+CASTILLION, 850
+CORREGIDOR, 500
+DULONG BAYAN, 500
+GOV.HILLS, 1150
+JAVALLERA, 1300
+LANCASTER NAVARRO, 700
+LAVANYA, 500
+LIORA HOMES, 700
+MANGGAHAN, 1150
+MARAVILLA, 950
+NAVARRO F. MANALO, 600
+NAVARRO KAUNLARAN ST., 650
+PANNUNGYANAN, 1500
+PASCAM 1, 650
+PASCAM 2 ELISTON PLACE, 750
+PASCAM LANCASTER, 800
+PASCAM 2 MARICRIS CMPX, 850
+PASCAM 2 WELLINGTON, 850
+PINAG TIPUNAN, 500
+PK 1, 650
+PK GENTRI VILLAS, 650
+PK 2 SOUTH SQUARE VILL, 700
+PK 2 BAMBOO HEIGHTS, 750
+PK 2 BELMONT HOMES, 850
+PK 2 BELVEDERE, 1000
+PK 2 CASTILLON HOMES, 850
+PK 2 HENERAL UNO, DOS, 850
+PK 2 KAIA HOMES, 850
+PK 2 MERIDIAN HOMES, 850
+PK 2 NATANIA HOMES, 700
+PK 2 PAMAYANANG MALIKSI, 950
+PK 2 THE RESIDENCES, 850
+PK 2 WOODVILLE, 850
+PRINZA, 500
+RICHMOND PARK, 500
+RICHWOOD NAVARRO, 500
+SAMPALUCAN, 500
+SAN FRANCISCO, 1200
+SAN GABRIEL, 500
+SAN JOSE TOWN HOMES, 650
+SAN JUAN 1, 2, 500
+SANTIAGO BELLAVISTA, 800
+SANTIAGO LRTA, 750
+SANTIAGO PARKLANE, 850
+SANTIAGO WELLINGTON, 800
+SOUTH SQUARE, 700
+STA.CLARA, 500
+SUNNY BROOKE, 1000
+SUNSHINE VILL, 1000
+TAPIA, 700
+TAPIA LANCASTER, 700
+TEJERO, 500
+TIERRA NEVADA, 950
+VIBORA, 500
+VILLE DE PALME, 950
+# Tanza
+AMAYA 1, 600
+AMAYA 2, 550
+AMAYA 3, 500
+AMAYA 4, 500
+AMAYA 5, 800
+AMAYA 6, 700
+AMAYA 7, 800
+AMAYA ISTANA, 500
+BAGTAS, 800
+BAGTAS CAMELLA, 800
+BAGTAS CARISSA, 800
+BAGTAS LUMINA, 850
+BAGTAS PH 1, 800
+BAGTAS MAGKAISA, 800
+BIGA, 550
+BIWAS, 500
+BUCAL, 500
+BUNGA, 600
+BUNGH WORKERS VILLAGE, 700
+CALIBUYO, 700
+CALIBUYO SOUTH CREST, 700
+CARISSA, 750
+CAPIPISA, 850
+CIUDAD VERDE, 850
+DAANG AMAYA, 500
+DECA HOMES TANZA, 700
+GREENVILLE, 600
+HALAYHAY, 600
+HEART FOUNDATION, 600
+JULUGAN, 550
+LAMBINGAN, 900
+LAMBINGAN PALMERSTON, 800
+METROVILLE, 600
+MULAWIN, 500
+ONE CENON, 700
+PABAHAY 2000, 750
+PARADAHAN, 900
+PALMERSTON, 850
+PALM RESIDENCES, 800
+PEARL RESIDENCES, 950
+PINE VIEW, 750
+POBLACION, 500
+PUNTA 1, 750
+PUNTA 2, 800
+PUNTA CARISSA HOMES, 750
+PUNTA GARDEN VILLAS, 750
+PUNTA GRANDIOSA, 850
+PUNTA HEART FO., 550
+PUNTA KAUSTE SUBD., 850
+SAHUD ULAN, 700
+SAHUD ULAN BRISAS DE TANZA, 650
+SAHUD ULAN DECA HOMES, 650
+SAHUD ULAN GRANDIOSA, 750
+SAHUD ULAN KALLISTE, 700
+SAHUD ULAN LUMINA, 750
+SAHUD ULAN MICARA, 650
+SAHUD ULAN VILLA JUANITA, 700
+SAHUD ULAN WELLINGTON, 750
+SANJA MAYOR, 600
+SANTOL, 500
+SOUTHCREST, 650
+SPRINGFIELD VIEW, 700
+SPRINGTOWN VILLAS, 500
+SUNRISE PLACE, 850
+TANAUAN, 1400
+TRES CRUSES, 1100
+WESTDALE VILLAS, 850
+# Rosario
+BAGBAG, 600
+COSTA VERDE, 500
+KANLURAN, 600
+LUGTONG 1, 600
+LUGTONG 2, 600
+LUGTONG 3, 600
+LUGTONG 4, 600
+MUZON, 600
+POBLACION, 550
+SAPA, 600
+SILANGAN, 600
+TEJEROS CONV., 500
+WAWA, 600
+# Maragondon
+BUCAL 1,2, 1700
+BUCAL 3,4, 1700
+GARITA A, 1500
+GARITA B, 1700
+KATAASAN HOMES, 1700
+LAYONG MABILOG, 2000
+MABACAO, 2400
+PANTIHAN, 1850
+PINAGSANHAN A, 1900
+PINAGSANHAN B, 1850
+POBLACION, 1700
+SAN MIGUEL, 1300
+TALIPUSNGO, 2000
+TULAY SILANGAN, 1700
+TULAY KANLURAN, 2400
+# Noveleta
+JORDAN ESTATES, 550
+MAGDIWANG, 550
+POBLACION, 550
+SALCEDO, 550
+SAN ANTONIO, 600
+SAN JOSE, 600
+SAN JUAN, 650
+SAN RAFAEL 1,2, 600
+SAN RAFAEL 3,4, 650
+STA.ROSA, 600
+# Imus
+ALAPAN 1-A, 750
+ALAPAN 1-B, 850
+ALAPAN 1-C, 850
+ALAPAN 2-A, 750
+ALAPAN 2-B, 900
+ANABU 1-A, 1150
+ANABU 1-B, 1000
+ANABU 1-C, 1150
+ANABU 1-D, 1150
+ANABU 1-E, 1150
+ANABU 1-F, 1150
+ANABU 1-G, 1200
+ANABU 2-A, 750
+ANABU 2-B, 900
+BAYAN LUMA 1, 900
+BAYAN LUMA 2, 950
+BAYAN LUMA 3, 900
+BAYAN LUMA 4, 950
+BAYAN LUMA 5, 950
+BAYAN LUMA 6, 950
+BAYAN LUMA 7, 1000
+BAYAN LUMA 8, 1000
+BUCANDALA, 900
+BUHAY NA TUBIG, 1100
+CARSADANG BAGO, 800
+LANCASTER, 750
+MALAGASANG 1-A, 950
+MALAGASANG 1-B, 950
+MALAGASANG 1-C, 950
+MALAGASANG 1-D, 950
+MALAGASANG 1-E, 1000
+MALAGASANG 1-F, 1000
+MALAGASANG 2-A, 1000
+MALAGASANG 2-B, 1000
+MALAGASANG 2-C, 1150
+MALAGASANG 2-D, 950
+MALAGASANG 2-E, 1100
+MALAGASANG 2-F, 850
+MEDICON 1-A, 850
+MEDICON 1-B, 800
+MEDICON 1-C, 800
+MEDICON 1-D, 800
+MEDICON 2-A, 750
+MEDICON 2-B, 800
+MEDICON 2-C, 750
+MEDICON 2-D, 750
+PAG-ASA 1, 750
+PAG-ASA 2, 750
+PAG-ASA 3, 750
+PALICO 1, 900
+PALICO 2, 900
+PALICO 3, 900
+PALICO 4, 950
+PASONG BUAYA 1, 1200
+PASONG BUAYA 2, 1300
+PATINDIG ARAW, 950
+POBLACION, 850
+TANZANG LUMA 1, 900
+TANZANG LUMA 2, 950
+TANZANG LUMA 3, 950
+TANZANG LUMA 4, 1000
+TANZANG LUMA 5, 1000
+TOCLONG 1-A, 800
+TOCLONG 1-B, 850
+TOCLONG 1-C, 850
+TOCLONG 2-A, 750
+TOCLONG 2-B, 800
+# Cavite City
+CARIDAD, 850
+DALAHICAN, 750
+PN, 950
+SAN ANTONIO, 950
+SAN ROQUE, 900
+SANGLEY POINT, 900
+STA.CRUZ, 850
+# Bacoor
+ALIMA, 1100
+ANIBAN, 1250
+BANALO, 1000
+HABAY, 1000
+MABOLO, 1000
+MAMBOG, 1450
+MOLINO, 1650
+NIOG, 1100
+PANAPAAN, 1100
+SALINAS, 1100
+TABING DAGAT, 1100
+TALABA, 1250
+# Trece Martires
+AGUADO, 1500
+CABEZAS, 1400
+CABUCO, 1500
+CONCHU, 1500
+DE OCAMPO, 1400
+HUGO PEREZ, 1400
+INOCENCIO, 1400
+LALLANA, 1400
+LAPIDARIO, 1400
+LUCIANO, 1400
+SAN AGUSTIN, 1400
+# Kawit
+BALSAHAN, 800
+BATONG DALIG, 600
+BAYPOINT ESTATES, 600
+BINAKAYAN, 750
+CENTENNIAL HOMES, 700
+CONGBALAY, 800
+GAHAK, 700
+KAINGEN, 700
+MARCVILLE SUBD., 600
+MARULAS, 750
+PANAMITAN, 600
+POBLACION, 700
+PULVORISTA, 800
+PUTOL, 600
+SAMALA, 750
+SAN SEBASTIAN, 650
+STA. ISABEL, 650
+TABON, 700
+TOCLONG, 700
+TOCLONG BOSTON HGTS, 800
+TRAMO, 700
+VERANEO, 600
+VILLA RAMIREZ, 650
+WAKAS, 700
+# Indang
+BANABA, 1800
+BUNA CERCA, 1700
+BUNA LEJOS, 1850
+CALUMPANG, 1800
+DAINE 1, 1900
+DAINE 2, 1150
+GUYAM, 2000
+KAYQUT 1, 1800
+KAYQUT 2, 1700
+KAYQUT 3, 1700
+KAYTAMBOG, 1800
+KAYTAPOS, 1650
+LUMAMPONG, 1200
+POBLACION, 1700
+TAMBO ILAYA, 2200
+TAMBO KULIT, 1700
+# Magallanes
+BALIWAG, 2900
+BENDITA 1, 2800
+BENDITA 2, 2800
+CALUANGAN, 2850
+MEDINA, 2650
+PACHENO, 3200
+POBLACION, 2200
+RAMIREZ, 2400
+TUA, 3600
+URDANETA, 2800
+# Naic
+BAGONG KALSADA, 1450
+BALSAHAN, 1000
+BANCAAN, 1500
+BUCANA MALAKI, 1450
+BUCANA SASAHAN, 1400
+CABUCO, 1000
+CALUBCOB, 1250
+CASA HACIENDA, 1200
+COASTAL HOMES, 1200
+HALANG, 1300
+HILLSVIEW, 1100
+HUMBAC, 1400
+IBAYO ESTACION, 1400
+IBAYO SILANGAN, 1400
+KANLURAN, 1400
+LABAC, 1700
+LONTOC, 800
+MABULO, 1500
+MAKINA, 1200
+MALAINEN BAGO, 1500
+MALAINEN LUMA, 1800
+MOLINO, 1300
+MUNTING MAPINO, 1200
+MUZON, 1500
+PAGSIBOL, 1300
+PALANGUE, 1600
+PASINAYA NAIC, 1300
+PASINAYA MUZON, 1500
+POBLACION, 1200
+SABANG, 1400
+SAN ROQUE, 1100
+SAPA, 1050
+TIMALAN BALSAHAN, 1100
+TIMALAN CIUDAD NUEVO, 1100
+TIMALAN CONCEPCION, 1100
+VILLA APOLONIA, 1150
+# Bailen (Gen. E. Aguinaldo)
+CASTAÑOS, 2400
+BATAS DAO, 2200
+DALUSAG, 2650
+KABULUSAN, 2200
+KAYMISAS, 2800
+KAYPAABA, 2200
+LUMIPA, 2150
+NARVAEZ, 2800
+POBLACION, 2200
+TABORA, 2150
+# Ternate
+BUCANA, 1700
+POBLACION, 1600
+SAN JOSE, 1500
+SAN JUAN, 1300
+SAPANG, 1500
+TERNATE RES., 1400`;
+// ======================
+
+const peso = n => "₱" + n.toLocaleString("en-PH");
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const extraOf = id => EXTRAS.find(e => e.id === id);
+
+// Format: "# City" starts a section, then "Place, price" per line. "Place, City, price" also works.
+function parsePlaces(t){
+  const out = [], seen = new Set(); let city = "";
+  t.split("\n").map(l => l.trim()).filter(Boolean).forEach(l => {
+    if(l[0] === "#"){ city = l.slice(1).trim(); return; }
+    const i = l.lastIndexOf(","); if(i < 1) return;
+    let name = l.slice(0,i).trim(); const price = parseInt(l.slice(i+1).replace(/[^0-9]/g,""),10);
+    if(!name || !(price >= 0)) return;
+    if(city) name += ", " + city;
+    const k = name.toLowerCase(); if(seen.has(k)) return;
+    seen.add(k); out.push({name,price});
+  });
+  return out;
+}
+let RAW = "";
+try { RAW = localStorage.getItem("places_v2") || ""; } catch(e){}
+let PLACES = parsePlaces(RAW);
+if(!PLACES.length){ RAW = SAMPLE_PLACES; PLACES = parsePlaces(RAW); }
+
+let place = null;
+let items = [{name:"",ref:"",extra:""}];
+
+/* ---------- Place search ---------- */
+function showSug(){
+  const raw = $("q").value.trim(), q = raw.toLowerCase();
+  const all = PLACES.map((p,i) => ({p,i})).filter(x => x.p.name.toLowerCase().includes(q));
+  const hits = all.slice(0,40);
+  let h = hits.map(({p,i}) => `<button type="button" role="option" data-i="${i}"><span>${esc(p.name)}</span><span class="p">${peso(p.price)}</span></button>`).join("");
+  if(raw && !hits.some(x => x.p.name.toLowerCase() === q)) h += `<button type="button" data-custom="1"><span>Use “${esc(raw)}” with my own price</span></button>`;
+  if(all.length > 40) h += `<div class="hint" style="padding:12px">Showing 40 of ${all.length}. Keep typing to narrow down.</div>`;
+  if(!h) h = `<div class="hint" style="padding:12px">No places yet. Tap Edit price list.</div>`;
+  $("sug").innerHTML = h; $("sug").hidden = false; $("q").setAttribute("aria-expanded","true");
+}
+function hideSug(){ $("sug").hidden = true; $("q").setAttribute("aria-expanded","false"); }
+function setPlace(p){
+  place = p;
+  $("q").value = p ? p.name : $("q").value;
+  const el = $("picked");
+  el.hidden = !p;
+  if(p) el.innerHTML = `<span>Delivery to ${esc(p.name)}</span><span>${peso(p.price)}</span>`;
+  hideSug(); render();
+}
+$("q").onfocus = showSug;
+$("q").oninput = () => {
+  if(place && $("q").value !== place.name){ place = null; $("picked").hidden = true; render(); }
+  showSug();
+};
+$("sug").onclick = ev => {
+  const b = ev.target.closest("button"); if(!b) return;
+  if(b.dataset.custom){
+    const name = $("q").value.trim();
+    const n = parseInt((prompt("Delivery price for " + name + " (₱)") || "").replace(/[^0-9]/g,""), 10);
+    if(!(n >= 0)) return;
+    setPlace({name, price:n});
+  } else setPlace(PLACES[+b.dataset.i]);
+};
+document.addEventListener("click", ev => { if(!$("pbox").contains(ev.target)) hideSug(); });
+
+/* ---------- Price list editor ---------- */
+const PIN_HASH = "1cc3409e0dd7f696e9656517d90aa3ae97be63f427477439944526b540b14647";
+async function sha(s){
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("dlv:" + s));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,"0")).join("");
+}
+$("edopen").onclick = async () => {
+  const p = prompt("Enter PIN to edit the price list");
+  if(p === null) return;
+  if((await sha(p.trim())) !== PIN_HASH){ alert("Wrong PIN."); return; }
+  $("edtxt").value = RAW; $("ed").showModal();
+};
+$("edclose").onclick = () => $("ed").close();
+$("edreset").onclick = () => { $("edtxt").value = SAMPLE_PLACES; };
+$("edsave").onclick = () => {
+  const list = parsePlaces($("edtxt").value);
+  if(!list.length){ alert("Add at least one line like: Imus, 300"); return; }
+  PLACES = list;
+  RAW = $("edtxt").value;
+  try { localStorage.setItem("places_v2", RAW); } catch(e){}
+  $("q").value = ""; setPlace(null); $("ed").close();
+};
+
+/* ---------- Items ---------- */
+function drawItems(){
+  $("items").innerHTML = items.map((it,i) => `
+<div class="item" data-i="${i}">
+<div class="ih"><b>Item ${i+1}</b>${items.length > 1 ? `<button type="button" class="link rm">Remove</button>` : ""}</div>
+<label>Item name</label><input class="iname" value="${esc(it.name)}" autocomplete="off" placeholder="e.g. Refrigerator">
+<label>Reference number</label><input class="iref" value="${esc(it.ref)}" autocomplete="off" placeholder="e.g. DR-10234">
+<label>Extra charge</label>
+<select class="iext"><option value="">None</option>${EXTRAS.map(e => `<option value="${e.id}"${it.extra===e.id?" selected":""}>${e.name} (+${peso(e.price)})</option>`).join("")}</select>
+</div>`).join("");
+}
+$("items").addEventListener("input", ev => {
+  const row = ev.target.closest(".item"); if(!row) return;
+  const it = items[+row.dataset.i];
+  if(ev.target.classList.contains("iname")) it.name = ev.target.value;
+  if(ev.target.classList.contains("iref")) it.ref = ev.target.value;
+});
+$("items").addEventListener("change", ev => {
+  const row = ev.target.closest(".item"); if(!row || !ev.target.classList.contains("iext")) return;
+  items[+row.dataset.i].extra = ev.target.value; render();
+});
+$("items").addEventListener("click", ev => {
+  const b = ev.target.closest(".rm"); if(!b) return;
+  items.splice(+b.closest(".item").dataset.i, 1); drawItems(); render();
+});
+$("addItem").onclick = () => {
+  items.push({name:"",ref:"",extra:""}); drawItems(); render();
+  const last = $("items").lastElementChild; last.querySelector(".iname").focus();
+};
+
+/* ---------- Totals ---------- */
+function total(){
+  return (place ? place.price : 0) + items.reduce((s,it) => s + (it.extra ? extraOf(it.extra).price : 0), 0);
+}
+function render(){
+  let h = `<div><span>Delivery to ${place ? esc(place.name) : "—"}</span><span>${place ? peso(place.price) : "Pick a place"}</span></div>`;
+  items.forEach((it,i) => { if(it.extra){ const e = extraOf(it.extra); h += `<div><span>Item ${i+1}: ${e.name}</span><span>${peso(e.price)}</span></div>`; } });
+  h += `<div class="t"><span>Total</span><span>${peso(total())}</span></div>`;
+  $("sum").innerHTML = h;
+  $("barTotal").textContent = peso(total());
+}
+drawItems(); render();
+
+/* ---------- Message ---------- */
+function buildMessage(){
+  const d = $("date").value ? new Date($("date").value).toLocaleDateString("en-PH",{dateStyle:"medium",timeZone:"UTC"}) : "—";
+  const lines = items.map((it,i) => {
+    const e = it.extra ? extraOf(it.extra) : null;
+    return `${i+1}. ${it.name.trim()} | Ref: ${it.ref.trim()}` + (e ? ` | ${e.name} +${peso(e.price)}` : "");
+  });
+  return [
+    "KAWIT DELIVERY FORM",
+    "Customer: " + ($("name").value || "—"),
+    "Contact: " + ($("phone").value || "—"),
+    "Address: " + ($("addr").value || "—"),
+    "Delivery date: " + d,
+    "Place: " + place.name + " (" + peso(place.price) + ")",
+    "Items:\n" + lines.join("\n"),
+    "Notes: " + ($("notes").value || "—"),
+    "Customer agreed: no time commitment",
+    "Customer agreed: no carrying items up to the 2nd floor (ground floor only)",
+    "TOTAL: " + peso(total())
+  ].join("\n");
+}
+
+$("submit").onclick = () => {
+  if(!place){ $("q").focus(); alert("Pick a place first so the delivery price is included."); return; }
+  if(!$("name").value.trim()){ $("name").focus(); alert("Enter the customer name."); return; }
+  const bad = items.findIndex(it => !it.name.trim() || !it.ref.trim());
+  if(bad >= 0){ $("items").children[bad].querySelector(items[bad].name.trim() ? ".iref" : ".iname").focus(); alert("Item " + (bad+1) + " needs a name and a reference number."); return; }
+  if(!$("t1").checked || !$("t2").checked){ ($("t1").checked ? $("t2") : $("t1")).focus(); alert("Please tick both boxes to confirm."); return; }
+  $("preview").textContent = buildMessage();
+  $("note").textContent = "";
+  $("dlg").showModal();
+};
+$("close").onclick = () => $("dlg").close();
+function payload(){
+  return {
+    customer:$("name").value.trim(), phone:$("phone").value.trim(), address:$("addr").value.trim(),
+    date:$("date").value, place:place.name, placePrice:place.price,
+    items:items.map(it => { const e = it.extra ? extraOf(it.extra) : null;
+      return {name:it.name.trim(), ref:it.ref.trim(), extra:e ? e.name : "", extraPrice:e ? e.price : 0}; }),
+    notes:$("notes").value.trim(), total:total(), agreed:$("t1").checked && $("t2").checked, website:$("hp").value
+  };
+}
+function sentOk(){
+  $("preview").hidden = true;
+  $("dlg").querySelector("h2").textContent = "Order sent";
+  $("note").className = "note";
+  $("note").textContent = "Thank you! Your order has been sent.";
+  $("dbtns").innerHTML = '<button class="p" id="again">New order</button>';
+  $("again").onclick = () => location.reload();
+}
+$("send").onclick = async () => {
+  const b = $("send"); b.disabled = true;
+  $("note").className = "note"; $("note").textContent = "Sending…";
+  try {
+    const r = await fetch("/api/send", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload())});
+    const j = await r.json().catch(() => ({}));
+    if(!r.ok || !j.ok) throw new Error(j.error || "failed");
+    sentOk();
+  } catch(e){
+    $("note").className = "note err";
+    $("note").textContent = "Couldn’t send. Check your connection and try again.";
+    b.disabled = false;
+  }
+};
+$("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText(buildMessage()); $("note").className = "note"; $("note").textContent = "Copied."; }
+  catch(e){ $("note").className = "note err"; $("note").textContent = "Couldn’t copy. Select the text above and copy it."; }
+};
+</script>
+</body>
+</html>
